@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -53,6 +52,7 @@ export default function ProductsPage() {
   return (
     <div>
       <h1>Products</h1>
+      <Link href="/products/new">Add Product</Link>
       <form onSubmit={handleSearch}>
         <input aria-label="Search products" placeholder="Search..." value={keyword}
           onChange={(e) => setKeyword(e.target.value)} />
