@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useParams, useRouter } from "next/navigation";
@@ -6,7 +5,7 @@ import { useEffect, useState } from "react";
 import ErrorAlert from "@/custom_components/ErrorAlert";
 import ProductForm, { type ProductFormValues } from "@/custom_components/ProductForm";
 import { api, getErrorMessages, unwrap } from "@/lib/api";
-import type { Product } from "../../../../Types/product";
+import type { Product } from "@/types/product";
 
 export default function EditProductPage() {
   const { id } = useParams<{ id: string }>();
@@ -53,9 +52,9 @@ export default function EditProductPage() {
 
   return (
     <div>
-      <h1>Edit product</h1>
+      <h1 className="text-3xl font-bold">Edit product</h1>
       <ErrorAlert messages={errors} />
-      {initial && <ProductForm initialValues={initial} onSubmit={replaceProduct} submitLabel="Save changes" />}
+      {initial && <ProductForm initialValues={initial} onSubmit={replaceProduct} submitLabel="Save changes" errors={errors} />}
       {!initial && errors.length === 0 && <p>Loading...</p>}
     </div>
   );

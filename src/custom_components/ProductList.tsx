@@ -1,5 +1,6 @@
 import ProductCard from "./ProductCard";
 import ErrorAlert from "./ErrorAlert";
+import Skeletons from "./Skeletons";
 import type { Product } from "@/types/product";
 
 type Props = {
@@ -17,7 +18,7 @@ export default function ProductList({ products, loading, errors, setProducts }: 
     setProducts((list) => list.filter((p) => p.id !== id));
   }
 
-  if (loading) return <p>Loading...</p>;
+  if (loading) return <Skeletons />;
   if (errors.length > 0) return <ErrorAlert messages={errors} />;
   if (products.length === 0) return <p>No products yet</p>;
 

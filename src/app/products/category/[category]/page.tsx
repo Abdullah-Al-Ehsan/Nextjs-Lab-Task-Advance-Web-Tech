@@ -5,7 +5,7 @@ import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import ProductList from "@/custom_components/ProductList";
 import { api, getErrorMessages, unwrap } from "@/lib/api";
-import type { Product } from "../../../../Types/product";
+import type { Product } from "@/types/product";
 
 export default function CategoryPage() {
   const params = useParams<{ category: string }>();
@@ -30,8 +30,8 @@ export default function CategoryPage() {
 
   return (
     <div>
-      <h1>Category: {category}</h1>
-      <Link href="/products">Back to products</Link>
+      <h1 className="text-3xl font-bold">Category: {category}</h1>
+      <Link href="/products" className="text-brand underline hover:text-brand-dark dark:text-teal-300">Back to products</Link>
       <ProductList products={products} loading={loading} errors={errors} setProducts={setProducts} />
     </div>
   );

@@ -7,7 +7,7 @@ import ErrorAlert from "@/custom_components/ErrorAlert";
 import PriceStockForm from "@/custom_components/PriceStockForm";
 import ToggleActiveButton from "@/custom_components/ToggleActiveButton";
 import { api, getErrorMessages, unwrap } from "@/lib/api";
-import type { Product } from "../../../Types/product";
+import type { Product } from "@/types/product";
 
 export default function ProductDetailsPage() {
   const { id } = useParams<{ id: string }>();
@@ -39,8 +39,8 @@ export default function ProductDetailsPage() {
   if (!product) return <p>Loading...</p>;
 
   return (
-    <div>
-      <h1>{product.name}</h1>
+    <div className="max-w-lg space-y-2">
+      <h1 className="text-3xl font-bold">{product.name}</h1>
       <p>ID: {product.id}</p>
       <p>Description: {product.description ?? "No description"}</p>
       <p>Price: ${Number(product.price).toFixed(2)}</p>
@@ -51,8 +51,10 @@ export default function ProductDetailsPage() {
       <p>Updated: {new Date(product.updatedAt).toLocaleDateString("en-GB")}</p>
       <ToggleActiveButton id={product.id} onToggled={setProduct} />
       <PriceStockForm key={product.updatedAt} product={product} onUpdated={reload} />
-      <Link href={`/products/${product.id}/edit`}>Edit</Link>{" "}
-      <Link href="/products">Back to products</Link>
+      <div className="flex gap-4 pt-2 text-brand underline dark:text-teal-300">
+        <Link href={`/products/${product.id}/edit`} className="hover:text-brand-dark">Edit</Link>
+        <Link href="/products" className="hover:text-brand-dark">Back to products</Link>
+      </div>
     </div>
   );
 }

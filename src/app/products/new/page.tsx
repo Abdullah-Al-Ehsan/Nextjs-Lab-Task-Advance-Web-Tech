@@ -31,9 +31,9 @@ export default function NewProductPage() {
 
   return (
     <div>
-      <h1>Add product</h1>
+      <h1 className="text-3xl font-bold">Add product</h1>
       <ErrorAlert messages={errors} />
-      <ProductForm initialValues={empty} onSubmit={createProduct} submitLabel="Create product" />
+      <ProductForm initialValues={empty} onSubmit={createProduct} submitLabel="Create product" errors={errors} />
     </div>
   );
 }
