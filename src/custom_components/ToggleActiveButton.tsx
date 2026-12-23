@@ -1,7 +1,8 @@
 "use client";
 
+import Button from "./Button";
 import { api, getErrorMessages, unwrap } from "@/lib/api";
-import type { Product } from "../Types/product";
+import type { Product } from "@/types/product";
 
 type Props = { id: number; onToggled: (product: Product) => void };
 
@@ -16,5 +17,5 @@ export default function ToggleActiveButton({ id, onToggled }: Props) {
     }
   }
 
-  return <button type="button" onClick={toggle}>Toggle Active</button>;
+  return <Button variant="secondary" onClick={toggle}>Toggle Active</Button>;
 }

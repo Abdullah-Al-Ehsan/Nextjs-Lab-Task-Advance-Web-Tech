@@ -1,7 +1,6 @@
 import ProductCard from "./ProductCard";
-import styles from "./ProductCard.module.css";
 import ErrorAlert from "./ErrorAlert";
-import type { Product } from "../Types/product";
+import type { Product } from "@/types/product";
 
 type Props = {
   products: Product[];
@@ -23,7 +22,7 @@ export default function ProductList({ products, loading, errors, setProducts }: 
   if (products.length === 0) return <p>No products yet</p>;
 
   return (
-    <div className={styles.grid}>
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
       {products.map((product) => (
         <ProductCard key={product.id} product={product} onToggled={replace} onDeleted={removeFromList} />
       ))}

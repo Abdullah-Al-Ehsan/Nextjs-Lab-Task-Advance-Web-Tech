@@ -1,5 +1,6 @@
 "use client";
 
+import Button from "./Button";
 import { api, getErrorMessages } from "@/lib/api";
 
 type Props = { id: number; name: string; onDeleted: (id: number) => void };
@@ -15,5 +16,5 @@ export default function DeleteButton({ id, name, onDeleted }: Props) {
     }
   }
 
-  return <button type="button" onClick={remove}>Delete</button>;
+  return <Button variant="danger" onClick={remove}>Delete</Button>;
 }
