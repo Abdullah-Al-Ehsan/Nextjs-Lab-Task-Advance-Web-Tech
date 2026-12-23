@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import Button from "./Button";
+import ThemeToggle from "./ThemeToggle";
 
 const links = [
   { href: "/", label: "Home" },
@@ -20,6 +21,7 @@ export default function Navbar() {
     <nav className="border-b border-zinc-200 dark:border-zinc-700">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 p-4">
         <span className="mr-auto font-bold text-brand dark:text-teal-300">Inventory</span>
+        <ThemeToggle />
         <Button variant="secondary" className="sm:hidden" aria-expanded={open} onClick={() => setOpen(!open)}>
           Menu
         </Button>
