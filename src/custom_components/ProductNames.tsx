@@ -1,6 +1,6 @@
 import ErrorAlert from "./ErrorAlert";
 import { api, getErrorMessages, unwrap } from "@/lib/api";
-import type { Product } from "@/types/product";
+import type { Product } from "../Types/product";
 
 export default async function ProductNames() {
   let products: Product[] = [];

@@ -4,7 +4,7 @@ import { useState } from "react";
 import Button from "./Button";
 import ErrorAlert from "./ErrorAlert";
 import { api, getErrorMessages } from "@/lib/api";
-import type { Product } from "@/types/product";
+import type { Product } from "../Types/product";
 
 type Props = { product: Product; onUpdated: () => Promise<void> };
 

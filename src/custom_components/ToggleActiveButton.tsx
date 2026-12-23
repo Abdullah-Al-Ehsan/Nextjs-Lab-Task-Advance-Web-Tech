@@ -2,7 +2,7 @@
 
 import Button from "./Button";
 import { api, getErrorMessages, unwrap } from "@/lib/api";
-import type { Product } from "@/types/product";
+import type { Product } from "../Types/product";
 
 type Props = { id: number; onToggled: (product: Product) => void };
 

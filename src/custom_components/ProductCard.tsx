@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Product } from "@/types/product";
+import type { Product } from "../Types/product";
 import DeleteButton from "./DeleteButton";
 import ToggleActiveButton from "./ToggleActiveButton";
 

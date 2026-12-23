@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import Button from "@/custom_components/Button";
 import ProductList from "@/custom_components/ProductList";
 import { api, getErrorMessages, unwrap } from "@/lib/api";
-import type { Product } from "@/types/product";
+import type { Product } from "../../Types/product";
 
 const newestFirst = (list: Product[]) =>
   [...list].sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt) || b.id - a.id);

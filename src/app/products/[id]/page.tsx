@@ -7,7 +7,7 @@ import ErrorAlert from "@/custom_components/ErrorAlert";
 import PriceStockForm from "@/custom_components/PriceStockForm";
 import ToggleActiveButton from "@/custom_components/ToggleActiveButton";
 import { api, getErrorMessages, unwrap } from "@/lib/api";
-import type { Product } from "@/types/product";
+import type { Product } from "./../../../Types/product";
 
 export default function ProductDetailsPage() {
   const { id } = useParams<{ id: string }>();

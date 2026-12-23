@@ -1,7 +1,7 @@
 import ProductCard from "./ProductCard";
 import ErrorAlert from "./ErrorAlert";
 import Skeletons from "./Skeletons";
-import type { Product } from "@/types/product";
+import type { Product } from "../Types/product";
 
 type Props = {
   products: Product[];

@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import ErrorAlert from "@/custom_components/ErrorAlert";
 import ProductForm, { type ProductFormValues } from "@/custom_components/ProductForm";
 import { api, getErrorMessages, unwrap } from "@/lib/api";
-import type { Product } from "@/types/product";
+import type { Product } from "../../../../Types/product";
 
 export default function EditProductPage() {
   const { id } = useParams<{ id: string }>();

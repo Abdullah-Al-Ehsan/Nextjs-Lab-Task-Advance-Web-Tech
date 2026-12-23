@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import ErrorAlert from "@/custom_components/ErrorAlert";
 import RenderInfo from "@/custom_components/RenderInfo";
 import { api, getErrorMessages, unwrap } from "@/lib/api";
-import type { Product } from "@/types/product";
+import type { Product } from "../../../Types/product";
 
 export default function CsrPage() {
   const [products, setProducts] = useState<Product[] | null>(null);
