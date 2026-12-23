@@ -23,7 +23,7 @@ export default function HomePage() {
 
   return (
     <div>
-      <h1>Product Inventory</h1>
+      <h1 className="text-4xl font-bold text-blue-600">Product Inventory</h1>
       <p>Keep track of everything in your store.</p>
       <ErrorAlert messages={errors} />
       {!products && errors.length === 0 && <p>Loading...</p>}

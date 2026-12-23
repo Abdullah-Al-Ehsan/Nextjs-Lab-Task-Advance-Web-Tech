@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-brand: #0f766e;
+  --color-brand-dark: #115e59;
+}
+
+/* old variables, still used until the cleanup step */
 :root {
   --color-border: #d4d4d8;
   --color-accent: #0f766e;
