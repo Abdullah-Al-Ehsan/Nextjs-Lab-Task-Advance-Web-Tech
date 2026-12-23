@@ -6,12 +6,3 @@
   --color-brand: #0f766e;
   --color-brand-dark: #115e59;
 }
-
-/* old variables, still used until the cleanup step */
-:root {
-  --color-border: #d4d4d8;
-  --color-accent: #0f766e;
-  --font-title: 1.25rem;
-  --space-md: 1rem;
-  --radius: 0.75rem;
-}
