@@ -65,7 +65,7 @@ export default function ProductsPage() {
           </Link>
         ))}
       </p>
-      <ProductList products={products} loading={loading} errors={errors} />
+      <ProductList products={products} loading={loading} errors={errors} setProducts={setProducts} />
     </div>
   );
 }

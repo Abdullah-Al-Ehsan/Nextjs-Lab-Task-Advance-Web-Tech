@@ -7,7 +7,6 @@ import ProductList from "@/custom_components/ProductList";
 import { api, getErrorMessages, unwrap } from "@/lib/api";
 import type { Product } from "../../../../Types/product";
 
-
 export default function CategoryPage() {
   const params = useParams<{ category: string }>();
   const category = decodeURIComponent(params.category);
@@ -33,7 +32,7 @@ export default function CategoryPage() {
     <div>
       <h1>Category: {category}</h1>
       <Link href="/products">Back to products</Link>
-      <ProductList products={products} loading={loading} errors={errors} />
+      <ProductList products={products} loading={loading} errors={errors} setProducts={setProducts} />
     </div>
   );
 }

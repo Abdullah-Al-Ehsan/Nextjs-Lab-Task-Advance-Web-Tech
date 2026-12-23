@@ -4,10 +4,10 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import ErrorAlert from "@/custom_components/ErrorAlert";
+import PriceStockForm from "@/custom_components/PriceStockForm";
+import ToggleActiveButton from "@/custom_components/ToggleActiveButton";
 import { api, getErrorMessages, unwrap } from "@/lib/api";
 import type { Product } from "../../../Types/product";
-
-
 
 export default function ProductDetailsPage() {
   const { id } = useParams<{ id: string }>();
@@ -26,6 +26,15 @@ export default function ProductDetailsPage() {
     load();
   }, [id]);
 
+  async function reload() {
+    try {
+      const res = await api.get(`/products/${id}`);
+      setProduct(unwrap<Product>(res.data));
+    } catch (error) {
+      setErrors(getErrorMessages(error));
+    }
+  }
+
   if (errors.length > 0) return <ErrorAlert messages={errors} />;
   if (!product) return <p>Loading...</p>;
 
@@ -40,6 +49,8 @@ export default function ProductDetailsPage() {
       <p>Status: {product.isActive ? "Active" : "Inactive"}</p>
       <p>Created: {new Date(product.createdAt).toLocaleDateString("en-GB")}</p>
       <p>Updated: {new Date(product.updatedAt).toLocaleDateString("en-GB")}</p>
+      <ToggleActiveButton id={product.id} onToggled={setProduct} />
+      <PriceStockForm key={product.updatedAt} product={product} onUpdated={reload} />
       <Link href="/products">Back to products</Link>
     </div>
   );

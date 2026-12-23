@@ -1,8 +1,11 @@
 import Link from "next/link";
 import type { Product } from "../Types/product";
 import styles from "./ProductCard.module.css";
+import ToggleActiveButton from "./ToggleActiveButton";
 
-export default function ProductCard({ product }: { product: Product }) {
+type Props = { product: Product; onToggled: (product: Product) => void };
+
+export default function ProductCard({ product, onToggled }: Props) {
   return (
     <article className={styles.card}>
       <h2 className={styles.title}>{product.name}</h2>
@@ -12,6 +15,7 @@ export default function ProductCard({ product }: { product: Product }) {
       <p>{product.description ?? "No description"}</p>
       <p>{product.isActive ? "Active" : "Inactive"}</p>
       <Link className={styles.link} href={`/products/${product.id}`}>View details</Link>
+      <ToggleActiveButton id={product.id} onToggled={onToggled} />
     </article>
   );
 }
