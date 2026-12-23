@@ -1,0 +1,23 @@
+
+.card {
+  border: 1px solid var(--color-border);
+  padding: var(--space-md);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.1);
+}
+
+.title {
+  font-size: var(--font-title);
+  font-weight: 700;
+}
+
+.link {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-md);
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+}
