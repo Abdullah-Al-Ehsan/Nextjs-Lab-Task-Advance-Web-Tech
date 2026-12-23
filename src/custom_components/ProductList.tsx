@@ -14,6 +14,10 @@ export default function ProductList({ products, loading, errors, setProducts }: 
   function replace(updated: Product) {
     setProducts((list) => list.map((p) => (p.id === updated.id ? updated : p)));
   }
+  function removeFromList(id: number) {
+    setProducts((list) => list.filter((p) => p.id !== id));
+  }
+
   if (loading) return <p>Loading...</p>;
   if (errors.length > 0) return <ErrorAlert messages={errors} />;
   if (products.length === 0) return <p>No products yet</p>;
@@ -21,7 +25,7 @@ export default function ProductList({ products, loading, errors, setProducts }: 
   return (
     <div className={styles.grid}>
       {products.map((product) => (
-        <ProductCard key={product.id} product={product} onToggled={replace} />
+        <ProductCard key={product.id} product={product} onToggled={replace} onDeleted={removeFromList} />
       ))}
     </div>
   );

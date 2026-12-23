@@ -51,6 +51,7 @@ export default function ProductDetailsPage() {
       <p>Updated: {new Date(product.updatedAt).toLocaleDateString("en-GB")}</p>
       <ToggleActiveButton id={product.id} onToggled={setProduct} />
       <PriceStockForm key={product.updatedAt} product={product} onUpdated={reload} />
+      <Link href={`/products/${product.id}/edit`}>Edit</Link>{" "}
       <Link href="/products">Back to products</Link>
     </div>
   );
