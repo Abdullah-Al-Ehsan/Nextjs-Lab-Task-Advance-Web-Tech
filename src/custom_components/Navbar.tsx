@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
+import Button from "./Button";
 
 const links = [
   { href: "/", label: "Home" },
@@ -12,18 +14,29 @@ const links = [
 
 export default function Navbar() {
   const pathname = usePathname();
+  const [open, setOpen] = useState(false);
 
   return (
-    <nav style={{ display: "flex", gap: "1rem", padding: "1rem", borderBottom: "1px solid var(--color-border)" }}>
-      {links.map((link) => {
-        const active = link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
-        return (
-          <Link key={link.href} href={link.href}
-            style={{ color: active ? "var(--color-accent)" : "inherit", fontWeight: active ? 700 : 400 }}>
-            {link.label}
-          </Link>
-        );
-      })}
+    <nav className="border-b border-zinc-200 dark:border-zinc-700">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 p-4">
+        <span className="mr-auto font-bold text-brand dark:text-teal-300">Inventory</span>
+        <Button variant="secondary" className="sm:hidden" aria-expanded={open} onClick={() => setOpen(!open)}>
+          Menu
+        </Button>
+        <ul className={`${open ? "flex" : "hidden"} order-last w-full flex-col gap-1 sm:order-none sm:flex sm:w-auto sm:flex-row`}>
+          {links.map((link) => {
+            const active = link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
+            return (
+              <li key={link.href}>
+                <Link href={link.href} onClick={() => setOpen(false)}
+                  className={`block rounded-lg px-3 py-2 hover:bg-zinc-100 dark:hover:bg-zinc-800 ${active ? "font-bold text-brand dark:text-teal-300" : ""}`}>
+                  {link.label}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
     </nav>
   );
 }

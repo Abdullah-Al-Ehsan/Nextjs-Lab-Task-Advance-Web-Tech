@@ -12,7 +12,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en">
       <body>
         <Navbar />
-        <main style={{ padding: "1rem" }}>{children}</main>
+        <main className="mx-auto max-w-6xl space-y-4 px-4 py-6">{children}</main>
       </body>
     </html>
   );
